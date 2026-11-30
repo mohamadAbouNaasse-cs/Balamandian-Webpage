@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123a31">
+  <meta name="description" content="Balamandian — a senior project app. Project details and the Android APK are coming soon.">
+  <title>Balamandian — Coming soon</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17382f; background: #f5f7f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+    header, main, footer { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    header { padding-block: 2rem; font-size: 1.125rem; font-weight: 750; letter-spacing: -.03em; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; }
+    .mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: #17382f; color: white; font-size: 1.15rem; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem 5rem; }
+    .eyebrow { margin: 0 0 1.5rem; color: #446b5e; font-size: .875rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 58rem; font-size: clamp(3rem, 8vw, 6.75rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.02; margin: 0 0 1.75rem; overflow-wrap: anywhere; }
+    .intro { max-width: 34rem; margin: 0; color: #52645b; font-size: clamp(1.125rem, 2.5vw, 1.35rem); line-height: 1.65; }
+    .release { margin-top: 2.5rem; padding: 1.5rem 0; border-top: 1px solid #cfdbd2; max-width: 34rem; }
+    .release strong { display: block; font-size: 1rem; }
+    .release p { margin: .6rem 0 0; color: #52645b; font-size: 1rem; line-height: 1.6; }
+    footer { border-top: 1px solid #cfdbd2; padding-block: 1.5rem; color: #52645b; font-size: .875rem; line-height: 1.5; }
+    @media (max-width: 480px) { header, main, footer { width: calc(100% - 2.5rem); } main { padding-block: 2.5rem 3.5rem; } }
+  </style>
+</head>
+<body>
+  <header><span class="brand"><span class="mark" aria-hidden="true">b</span>Balamandian</span></header>
+  <main>
+    <p class="eyebrow">Senior project · In development</p>
+    <h1>Balamandian.<br>Coming soon.</h1>
+    <p class="intro">We're getting ready to share our app with you. This is where you'll find project details and the Android download when it's ready.</p>
+    <section class="release" aria-labelledby="release-title">
+      <strong id="release-title">Android APK coming soon</strong>
+      <p>The app is still in development. Check back here for the APK and installation instructions.</p>
+    </section>
+  </main>
+  <footer>Balamandian · A senior project</footer>
+</body>
+</html>
