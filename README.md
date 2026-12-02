@@ -1,35 +1,33 @@
-# Balamandian website
+# Balamandian expo website
 
-A small, dependency-free placeholder for the Balamandian senior project app.
-Project details, an Android APK download, and installation instructions will be added here later.
+The static landing page at `https://balamandian.vercel.app` reserves a demo
+account through Balamandian-API and opens an authorized download from private
+Cloudflare R2. Keep the QR code pointed to the homepage across APK releases.
 
-## Deploy on Vercel
+## Build and deploy
 
-1. Create a Vercel project and import `mohamadAbouNaasse-cs/Balamandian-Webpage`.
-2. Use the **Other** framework preset and the repository root (`./`).
-3. Leave the build command unset; no install step or environment variables are needed.
-4. Use the default static output (repository root) and deploy.
-5. Copy the project's **production domain** from its Domains settings. Open it in a private browser window to confirm public access.
+Keep the existing Vercel project connected to `main`, with the **Other**
+framework preset and the repository root. Verify the production domain in a
+private browser window before printing the QR code.
 
-Create the poster QR code only after verifying that exact production URL.
-Do not use a one-off preview/deployment URL for the poster.
+Use Node.js 24. Set the public Vercel build variable `DEMO_API_ORIGIN` to the
+Balamandian API HTTPS origin without a trailing slash. The current app origin
+is `https://balamandian-api.onrender.com`. Vercel uses `node build.mjs` and
+serves `dist/` using the checked-in project configuration. The API allows the
+exact website origin in its `DEMO_WEBSITE_ORIGIN` setting. Preview deployments
+need their own matching staging API configuration.
 
-## Keep the same URL and QR code
+For local testing, configure an isolated local API and set
+`DEMO_WEBSITE_ORIGIN=http://127.0.0.1:8000` in its process. Build and serve
+the local site with these commands.
 
-Keep the same Vercel project and its production domain. Future commits to the connected
-production branch (`main`) will update the website behind that domain. Editing the
-page or adding the APK does not require changing the poster QR code.
+```powershell
+$env:DEMO_API_ORIGIN = 'http://127.0.0.1:3000'
+node build.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
-Avoid renaming/removing the production domain or deleting the Vercel project.
-If you later choose a custom domain, the printed QR will still use its original
-URL; keep that original domain active or redirect it.
-
-## Update later
-
-Edit `index.html` to build the full page. When a release is ready, link the
-download button to the real APK (for example, a versioned GitHub Release asset).
-Keep the QR pointing to the website homepage so you can change the APK link later.
-
-## Local preview
-
-Open `index.html` directly, or run `python -m http.server 8000` from this directory.
+The website persists the random visitor token so a refresh can recover the
+reservation. SIS credentials stay in page memory. Clearing site storage or
+switching browsers prevents recovery. Keep real keys and APK files out of
+the website repository. See the [API rollout and reservation contract](https://github.com/alialnabulsi/Balamandian-API/blob/dev/docs/demo-reservations.md).

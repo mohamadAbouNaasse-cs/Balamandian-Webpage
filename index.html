@@ -1,41 +1,119 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123a31">
-  <meta name="description" content="Balamandian — a senior project app. Project details and the Android APK are coming soon.">
-  <title>Balamandian — Coming soon</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17382f; background: #f5f7f4; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
-    header, main, footer { width: min(100% - 3rem, 68rem); margin-inline: auto; }
-    header { padding-block: 2rem; font-size: 1.125rem; font-weight: 750; letter-spacing: -.03em; }
-    .brand { display: inline-flex; align-items: center; gap: .65rem; }
-    .mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: #17382f; color: white; font-size: 1.15rem; }
-    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem 5rem; }
-    .eyebrow { margin: 0 0 1.5rem; color: #446b5e; font-size: .875rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { max-width: 58rem; font-size: clamp(3rem, 8vw, 6.75rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.02; margin: 0 0 1.75rem; overflow-wrap: anywhere; }
-    .intro { max-width: 34rem; margin: 0; color: #52645b; font-size: clamp(1.125rem, 2.5vw, 1.35rem); line-height: 1.65; }
-    .release { margin-top: 2.5rem; padding: 1.5rem 0; border-top: 1px solid #cfdbd2; max-width: 34rem; }
-    .release strong { display: block; font-size: 1rem; }
-    .release p { margin: .6rem 0 0; color: #52645b; font-size: 1rem; line-height: 1.6; }
-    footer { border-top: 1px solid #cfdbd2; padding-block: 1.5rem; color: #52645b; font-size: .875rem; line-height: 1.5; }
-    @media (max-width: 480px) { header, main, footer { width: calc(100% - 2.5rem); } main { padding-block: 2.5rem 3.5rem; } }
-  </style>
-</head>
-<body>
-  <header><span class="brand"><span class="mark" aria-hidden="true">b</span>Balamandian</span></header>
-  <main>
-    <p class="eyebrow">Senior project · In development</p>
-    <h1>Balamandian.<br>Coming soon.</h1>
-    <p class="intro">We're getting ready to share our app with you. This is where you'll find project details and the Android download when it's ready.</p>
-    <section class="release" aria-labelledby="release-title">
-      <strong id="release-title">Android APK coming soon</strong>
-      <p>The app is still in development. Check back here for the APK and installation instructions.</p>
-    </section>
-  </main>
-  <footer>Balamandian · A senior project</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123a31" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Try Balamandian on Android at the senior project expo."
+    />
+    <meta name="demo-api-origin" content="" />
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'none'" />
+    <title>Balamandian · Android Expo Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./"
+        ><span class="mark" aria-hidden="true">b</span>Balamandian</a
+      >
+    </header>
+    <main>
+      <div class="hero">
+        <div class="intro">
+          <p class="eyebrow">Senior Project Expo</p>
+          <h1>Meet<br />Balamandian.</h1>
+          <p class="lede">
+            Try the Android campus app with a demo account. You can sign in with
+            the SIS ID and password we give you.
+          </p>
+        </div>
+
+        <section class="demo-card" aria-labelledby="demo-title">
+          <div class="card-heading">
+            <h2 id="demo-title" tabindex="-1">Android demo</h2>
+            <span id="countdown" class="countdown" role="timer" hidden></span>
+          </div>
+          <p id="reservation-status" class="status" role="status">
+            Checking demo availability…
+          </p>
+          <div id="credentials" class="credentials" hidden>
+            <dl>
+              <div class="credential">
+                <div class="credential-text">
+                  <dt>SIS ID</dt>
+                  <dd id="sis-id"></dd>
+                </div>
+                <button
+                  class="copy"
+                  type="button"
+                  data-copy="sisId"
+                  aria-label="Copy SIS ID"
+                >
+                  Copy
+                </button>
+              </div>
+              <div class="credential">
+                <div class="credential-text">
+                  <dt>Password</dt>
+                  <dd id="password"></dd>
+                </div>
+                <button
+                  class="copy"
+                  type="button"
+                  data-copy="password"
+                  aria-label="Copy password"
+                >
+                  Copy
+                </button>
+              </div>
+            </dl>
+            <button class="copy copy-all" type="button" data-copy="all">
+              Copy both credentials
+            </button>
+          </div>
+          <button id="reserve" class="action" type="button" disabled>
+            Get Android Demo
+          </button>
+          <button id="download" class="action" type="button" hidden>
+            Download APK
+          </button>
+          <p id="notice" class="notice" role="status"></p>
+          <noscript
+            ><p class="notice">
+              Enable JavaScript to get a demo account.
+            </p></noscript
+          >
+        </section>
+      </div>
+
+      <section class="instructions" aria-labelledby="install-title">
+        <h2 id="install-title">Install and sign in</h2>
+        <ol>
+          <li>
+            <strong>Copy your sign-in details.</strong
+            ><span>You have five minutes to complete your first login.</span>
+          </li>
+          <li>
+            <strong>Install the APK.</strong
+            ><span
+              >Open the download and follow Android’s prompts. If asked, allow
+              installs from your browser, then return to the installer.</span
+            >
+          </li>
+          <li>
+            <strong>Open Balamandian and tap Login.</strong
+            ><span
+              >Enter the SIS ID and password shown above. If your time runs out,
+              get another account and use the same installed app.</span
+            >
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer>Balamandian · A senior project</footer>
+  </body>
 </html>
