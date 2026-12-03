@@ -34,3 +34,7 @@ Open the local site at `http://127.0.0.1:8000`. [index.html](index.html) holds t
 ## Related repositories
 
 [Balamandian Android App](https://github.com/alialnabulsi/Balamandian) · [Balamandian Application API](https://github.com/alialnabulsi/Balamandian-API) · [SIS-API](https://github.com/alialnabulsi/SIS-API)
+
+## Visual redesign review
+
+See [review notes and verification](docs/expo-review.md) and [asset provenance](docs/expo-assets.md). The dependency-free build copies the public assets directory. Reservation logic and deployment security headers are unchanged.

@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const rawOrigin = process.env.DEMO_API_ORIGIN;
 const origin = URL.parse(rawOrigin ?? "");
@@ -32,4 +32,7 @@ await Promise.all([
   ...["demo.js", "style.css"].map((file) =>
     copyFile(new URL(file, import.meta.url), new URL(file, output)),
   ),
+  cp(new URL("./assets/", import.meta.url), new URL("assets/", output), {
+    recursive: true,
+  }),
 ]);
