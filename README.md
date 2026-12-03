@@ -1,25 +1,23 @@
-# Balamandian expo website
+# Balamandian Expo Website
 
-The static landing page at `https://balamandian.vercel.app` reserves a demo
-account through Balamandian-API and opens an authorized download from private
-Cloudflare R2. Keep the QR code pointed to the homepage across APK releases.
+The Expo website gives senior-project visitors a demo account and a path to install the Balamandian Android app. The public QR entry point is the [Expo homepage](https://balamandian.vercel.app). The site uses static HTML, CSS and JavaScript served by Vercel.
 
-## Build and deploy
+![Expo visitor reservation, SIS verification and signed Android APK distribution](docs/architecture/14-demo-account-reservation-apk.svg)
 
-Keep the existing Vercel project connected to `main`, with the **Other**
-framework preset and the repository root. Verify the production domain in a
-private browser window before printing the QR code.
+[Reservation architecture](docs/architecture/README.md) · [Application API contract](https://github.com/alialnabulsi/Balamandian-API/blob/dev/docs/demo-reservations.md)
 
-Use Node.js 24. Set the public Vercel build variable `DEMO_API_ORIGIN` to the
-Balamandian API HTTPS origin without a trailing slash. The current app origin
-is `https://balamandian-api.onrender.com`. Vercel uses `node build.mjs` and
-serves `dist/` using the checked-in project configuration. The API allows the
-exact website origin in its `DEMO_WEBSITE_ORIGIN` setting. Preview deployments
-need their own matching staging API configuration.
+## Visitor workflow
 
-For local testing, configure an isolated local API and set
-`DEMO_WEBSITE_ORIGIN=http://127.0.0.1:8000` in its process. Build and serve
-the local site with these commands.
+1. A visitor requests a synthetic account. Balamandian-API grants a five-minute reservation and returns the SIS sign-in details for display and copying.
+2. The browser stores a random visitor token and can use it to recover the reservation after refresh. Credentials are held in page memory.
+3. The visitor requests the APK. The API checks the reservation and returns a short-lived HTTPS link to the APK in private Cloudflare R2.
+4. The visitor installs the APK and signs in before the deadline. The API records the first sign-in as consumption. An expired, unused reservation requires a new account.
+
+Availability depends on the enabled reservation service, the account pool and whether the operator has configured an approved APK object. Clearing browser storage or changing browsers prevents recovery with that visitor token.
+
+## Build and run locally
+
+Use Node.js 24. The build has no package install step. Set `DEMO_API_ORIGIN` to the origin of a local application API without a trailing slash. Configure the local API to allow exactly `http://127.0.0.1:8000` using `DEMO_WEBSITE_ORIGIN`.
 
 ```powershell
 $env:DEMO_API_ORIGIN = 'http://127.0.0.1:3000'
@@ -27,7 +25,12 @@ node build.mjs
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-The website persists the random visitor token so a refresh can recover the
-reservation. SIS credentials stay in page memory. Clearing site storage or
-switching browsers prevents recovery. Keep real keys and APK files out of
-the website repository. See the [API rollout and reservation contract](https://github.com/alialnabulsi/Balamandian-API/blob/dev/docs/demo-reservations.md).
+Open the local site at `http://127.0.0.1:8000`. [index.html](index.html) holds the page template, [style.css](style.css) its styling, and [demo.js](demo.js) handles reservation recovery, countdown, copying and download. [build.mjs](build.mjs) injects the API origin and produces the ignored `dist/` output.
+
+## Vercel and security
+
+[vercel.json](vercel.json) uses the repository root build command `node build.mjs` and publishes `dist/`. Use the Other preset and an HTTPS `DEMO_API_ORIGIN` in Vercel. Preview origins need an API configured to allow the exact preview site origin. The build sets an origin-specific browser connection policy, Vercel applies response headers and the API verifies the incoming visitor origin. Signing credentials, demo-account provisioning and private storage access stay with the backend and release operator.
+
+## Related repositories
+
+[Balamandian Android App](https://github.com/alialnabulsi/Balamandian) · [Balamandian Application API](https://github.com/alialnabulsi/Balamandian-API) · [SIS-API](https://github.com/alialnabulsi/SIS-API)
